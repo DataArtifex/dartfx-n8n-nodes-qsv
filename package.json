@@ -15,6 +15,7 @@
   "license": "MIT",
   "author": {
     "name": "Data Artifex",
+    "email": "support@dataartifex.org",
     "url": "https://github.com/DataArtifex"
   },
   "homepage": "https://github.com/DataArtifex/dartfx-n8n-nodes-qsv",
