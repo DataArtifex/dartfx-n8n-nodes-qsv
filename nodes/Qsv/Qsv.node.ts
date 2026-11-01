@@ -162,7 +162,7 @@ export class Qsv implements INodeType {
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
-    description: 'Ultra-fast tabular data wrangling, stats, and transformations via QSV (generated for QSV 26.0.0; requires qsv CLI on host)',
+    description: 'Ultra-fast tabular data wrangling, stats, and transformations via QSV (generated for QSV 27.0.1; requires qsv CLI on host)',
     defaults: {
       name: 'QSV',
     },

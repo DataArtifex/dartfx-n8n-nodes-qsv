@@ -103,7 +103,7 @@ export const GetDescription: INodeProperties[] = [
       name: 'cacheDir',
       type: 'string',
       default: '~/.qsv-cache',
-      description: 'The qsv cache directory. If the QSV_CACHE_DIR envvar is set, it will be used instead.',
+      description: 'The qsv cache directory. If the QSV_CACHE_DIR envvar is set, it will be used instead. The cache itself (its get/ subdirectory) is readable by you only.',
     },
     {
       displayName: 'Ckan Api',

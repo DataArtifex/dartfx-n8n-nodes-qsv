@@ -696,23 +696,57 @@ async function main() {
 
   if (options.publish) {
     log(`Publishing package to npm (channel: ${publishTag})...`);
-    const publishArgs = [
-      "publish",
-      "--tag",
-      publishTag,
-      "--access",
-      "public",
-      "--no-git-checks",
-    ];
-    if (options.otp) {
-      publishArgs.push(`--otp=${options.otp}`);
+    let publishSuccess = false;
+    let currentOtp = options.otp;
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const publishArgs = [
+        "publish",
+        "--tag",
+        publishTag,
+        "--access",
+        "public",
+        "--no-git-checks",
+      ];
+      if (currentOtp) {
+        publishArgs.push(`--otp=${currentOtp}`);
+      }
+      const res = spawnSync("pnpm", publishArgs, {
+        cwd: ROOT_DIR,
+        stdio: "inherit",
+      });
+
+      if (res.status === 0) {
+        publishSuccess = true;
+        break;
+      }
+
+      if (attempt < 3 && process.stdin.isTTY) {
+        logWarn(
+          `Publish attempt ${attempt} failed (code ${res.status}). The OTP code may have expired or was invalid.`,
+        );
+        const readline = await import("readline");
+        const rl = readline.createInterface({
+          input: process.stdin,
+          output: process.stdout,
+        });
+        const nextOtp: string = await new Promise((resolve) => {
+          rl.question(
+            "Enter a fresh 6-digit npm OTP code (or press Enter to let pnpm prompt): ",
+            (ans: string) => {
+              rl.close();
+              resolve(ans.trim());
+            },
+          );
+        });
+        currentOtp = nextOtp || undefined;
+      } else {
+        break;
+      }
     }
-    const res = spawnSync("pnpm", publishArgs, {
-      cwd: ROOT_DIR,
-      stdio: "inherit",
-    });
-    if (res.status !== 0) {
-      throw new Error(`pnpm publish exited with code ${res.status}`);
+
+    if (!publishSuccess) {
+      throw new Error(`pnpm publish failed after retry attempts.`);
     }
     logSuccess(
       `Successfully published @dartfx/n8n-nodes-qsv@${newPkgVersion} under tag '${publishTag}'!`,

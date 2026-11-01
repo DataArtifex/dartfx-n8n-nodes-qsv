@@ -112,7 +112,7 @@ export const SchemaDescription: INodeProperties[] = [
       name: 'polars',
       type: 'boolean',
       default: false,
-      description: 'Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename.',
+      description: 'Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option.',
     },
     {
       displayName: 'Prefer Dmy',
@@ -140,7 +140,7 @@ export const SchemaDescription: INodeProperties[] = [
       name: 'strictFormats',
       type: 'boolean',
       default: false,
-      description: 'Enforce JSON Schema format constraints for detected email, hostname, and IP address columns. When enabled, String fields are checked against email, hostname, IPv4, and IPv6 formats. Format constraints are only added if ALL unique values in the field match the detected format.',
+      description: 'Enforce JSON Schema format constraints for detected email, hostname, and IP address columns. When enabled, String fields are checked against email, hostname, IPv4, and IPv6 formats. Format constraints are only added if ALL unique values in the field match the detected format. Hostnames must contain a dot (e.g. "example.com"), so columns of single words are not mistaken for hostnames.',
     },
     ],
   },
