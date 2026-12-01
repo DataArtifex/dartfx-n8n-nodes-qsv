@@ -35,6 +35,9 @@ export async function executeSynthesize(
   if (options.dictionary !== undefined && options.dictionary !== '') {
     args.push('--dictionary', String(options.dictionary));
   }
+  if (options.format !== undefined && options.format !== '') {
+    args.push('--format', String(options.format));
+  }
   if (options.freqLimit !== undefined && options.freqLimit !== '') {
     args.push('--freq-limit', String(options.freqLimit));
   }
@@ -47,20 +50,41 @@ export async function executeSynthesize(
   if (options.locale !== undefined && options.locale !== '') {
     args.push('--locale', String(options.locale));
   }
+  if (options.minCount !== undefined && options.minCount !== '') {
+    args.push('--min-count', String(options.minCount));
+  }
+  if (options.model !== undefined && options.model !== '') {
+    args.push('--model', String(options.model));
+  }
   if (options.noRelationships === true) {
     args.push('--no-relationships');
+  }
+  if (options.quantiles !== undefined && options.quantiles !== '') {
+    args.push('--quantiles', String(options.quantiles));
+  }
+  if (options.report !== undefined && options.report !== '') {
+    args.push('--report', String(options.report));
   }
   if (options.rows !== undefined && options.rows !== '') {
     args.push('--rows', String(options.rows));
   }
+  if (options.saveModel !== undefined && options.saveModel !== '') {
+    args.push('--save-model', String(options.saveModel));
+  }
   if (options.seed !== undefined && options.seed !== '') {
     args.push('--seed', String(options.seed));
+  }
+  if (options.shard !== undefined && options.shard !== '') {
+    args.push('--shard', String(options.shard));
   }
   if (options.statsOptions !== undefined && options.statsOptions !== '') {
     args.push('--stats-options', String(options.statsOptions));
   }
   if (options.strictRelationships === true) {
     args.push('--strict-relationships');
+  }
+  if (options.target !== undefined && options.target !== '') {
+    args.push('--target', String(options.target));
   }
   if (additionalArgs.trim()) {
     const rawMatches = additionalArgs.match(/[^\s"']+|"[^"]*"|'[^']*'/g) || [];

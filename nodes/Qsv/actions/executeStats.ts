@@ -41,6 +41,9 @@ export async function executeStats(
   if (options.delimiter !== undefined && options.delimiter !== '') {
     args.push('--delimiter', String(options.delimiter));
   }
+  if (options.escape !== undefined && options.escape !== '') {
+    args.push('--escape', String(options.escape));
+  }
   if (options.everything === true) {
     args.push('--everything');
   }
@@ -77,6 +80,9 @@ export async function executeStats(
   if (options.noHeaders === true) {
     args.push('--no-headers');
   }
+  if (options.noQuoting === true) {
+    args.push('--no-quoting');
+  }
   if (options.nulls === true) {
     args.push('--nulls');
   }
@@ -97,6 +103,9 @@ export async function executeStats(
   }
   if (options.quartiles === true) {
     args.push('--quartiles');
+  }
+  if (options.quote !== undefined && options.quote !== '') {
+    args.push('--quote', String(options.quote));
   }
   if (options.round !== undefined && options.round !== '') {
     args.push('--round', String(options.round));

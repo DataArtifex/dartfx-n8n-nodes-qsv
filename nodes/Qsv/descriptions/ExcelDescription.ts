@@ -80,6 +80,13 @@ export const ExcelDescription: INodeProperties[] = [
       description: 'The format to use when formatting error cells. There are 3 formats: * "code": return the error code. (#DIV/0!; #N/A; #NAME?; #NULL!; #NUM!; #REF!; #VALUE!; #DATA!) * "formula": return the formula, prefixed with \'#\'. (e.g. #=A1/B1 where B1 is 0; #=100/0) * "both": return both error code and the formula. (e.g. #DIV/0!: =A1/B1)',
     },
     {
+      displayName: 'Fill Merged',
+      name: 'fillMerged',
+      type: 'boolean',
+      default: false,
+      description: 'Copy the value of each merged region\'s top-left cell into the region\'s other cells, which are otherwise exported empty. Only the part of a region inside the exported sheet, range or table is filled, and a region whose top-left cell is outside it stays empty. Supported for xls, xlsx, xlsm and xlsb files. A header cell merged across columns repeats its name in each of them; pipe the output to "qsv safenames" for unique names.',
+    },
+    {
       displayName: 'Flexible',
       name: 'flexible',
       type: 'boolean',

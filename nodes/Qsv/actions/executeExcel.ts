@@ -35,6 +35,9 @@ export async function executeExcel(
   if (options.errorFormat !== undefined && options.errorFormat !== '') {
     args.push('--error-format', String(options.errorFormat));
   }
+  if (options.fillMerged === true) {
+    args.push('--fill-merged');
+  }
   if (options.flexible === true) {
     args.push('--flexible');
   }

@@ -147,7 +147,7 @@ export const DescribegptDescription: INodeProperties[] = [
       name: 'forget',
       type: 'boolean',
       default: false,
-      description: 'Remove a cached response if it exists and then exit.',
+      description: 'Remove the cached LLM answers of the selected phases (all phases when none is selected) and then exit, without calling the LLM. Pass the other options of the run whose answers you are forgetting (model, language, tag options and so on), since they are part of the cache key. A short model name (e.g. gpt-oss-20b) is completed from the LLM server\'s model list, as a run completes it; when the server cannot be reached, the name is used as given, so pass the full one. A Description, Tags or Prompt answer cached with a dictionary is found only while that dictionary\'s answer is still cached.',
     },
     {
       displayName: 'Format',

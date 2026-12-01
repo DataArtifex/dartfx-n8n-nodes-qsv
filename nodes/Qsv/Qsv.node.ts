@@ -73,6 +73,7 @@ import { StatsDescription } from './descriptions/StatsDescription';
 import { SynthesizeDescription } from './descriptions/SynthesizeDescription';
 import { TableDescription } from './descriptions/TableDescription';
 import { TemplateDescription } from './descriptions/TemplateDescription';
+import { TimebucketpDescription } from './descriptions/TimebucketpDescription';
 import { ToDescription } from './descriptions/ToDescription';
 import { TojsonlDescription } from './descriptions/TojsonlDescription';
 import { TransposeDescription } from './descriptions/TransposeDescription';
@@ -147,6 +148,7 @@ import { executeStats } from './actions/executeStats';
 import { executeSynthesize } from './actions/executeSynthesize';
 import { executeTable } from './actions/executeTable';
 import { executeTemplate } from './actions/executeTemplate';
+import { executeTimebucketp } from './actions/executeTimebucketp';
 import { executeTo } from './actions/executeTo';
 import { executeTojsonl } from './actions/executeTojsonl';
 import { executeTranspose } from './actions/executeTranspose';
@@ -162,7 +164,7 @@ export class Qsv implements INodeType {
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
-    description: 'Ultra-fast tabular data wrangling, stats, and transformations via QSV (generated for QSV 27.0.1; requires qsv CLI on host)',
+    description: 'Ultra-fast tabular data wrangling, stats, and transformations via QSV (generated for QSV 30.0.0; requires qsv CLI on host)',
     defaults: {
       name: 'QSV',
     },
@@ -400,7 +402,7 @@ export class Qsv implements INodeType {
           {
             name: 'Luau (luau) [Feature: luau]',
             value: 'luau',
-            description: 'Create multiple new computed columns, filter rows, compute aggregations and build complex data pipelines by executing a Luau 0.740 expression/script for every row of a CSV file (sequential mode), or using random access with an index (random access mode). Can process a single Luau expression or full-fledged data-wrangling scripts using lookup tables with discrete BEGIN, MAIN and END sections. It is not just another qsv command, it is qsv\'s Domain-specific Language (DSL) with numerous qsv-specific helper functions to build production data pipelines. (Category: utility | Docs: https://github.com/dathere/qsv/blob/master/docs/help/luau.md)',
+            description: 'Create multiple new computed columns, filter rows, compute aggregations and build complex data pipelines by executing a Luau 0.748 expression/script for every row of a CSV file (sequential mode), or using random access with an index (random access mode). Can process a single Luau expression or full-fledged data-wrangling scripts using lookup tables with discrete BEGIN, MAIN and END sections. It is not just another qsv command, it is qsv\'s Domain-specific Language (DSL) with numerous qsv-specific helper functions to build production data pipelines. (Category: utility | Docs: https://github.com/dathere/qsv/blob/master/docs/help/luau.md)',
             action: 'Luau',
           },
           {
@@ -484,7 +486,7 @@ export class Qsv implements INodeType {
           {
             name: 'Schema (schema)',
             value: 'schema',
-            description: 'Infer either a JSON Schema Validation Draft 2020-12 (Example) or Polars Schema (Example) from CSV data. In JSON Schema Validation mode, it produces a `.schema.json` file replete with inferred data type & domain/range validation rules derived from `stats`. Uses multithreading to go faster if an index is present. See `validate` command to use the generated JSON Schema to validate if similar CSVs comply with the schema. With the `--polars` option, it produces a `.pschema.json` file that all polars commands (`sqlp`, `joinp` & `pivotp`) use to determine the data type of each column & to optimize performance. Both schemas are editable and can be fine-tuned. For JSON Schema, to refine the inferred validation rules. For Polars Schema, to change the inferred Polars data types. (Category: validation | Docs: https://github.com/dathere/qsv/blob/master/docs/help/schema.md)',
+            description: 'Infer either a JSON Schema Validation Draft 2020-12 (Example) or Polars Schema (Example) from CSV data. In JSON Schema Validation mode, it produces a `.schema.json` file replete with inferred data type & domain/range validation rules derived from `stats`. Uses multithreading to go faster if an index is present. See `validate` command to use the generated JSON Schema to validate if similar CSVs comply with the schema. With the `--polars` option, it produces a `.pschema.json` file that all polars commands (`sqlp`, `joinp`, `pivotp` & `timebucketp`) use to determine the data type of each column & to optimize performance. Both schemas are editable and can be fine-tuned. For JSON Schema, to refine the inferred validation rules. For Polars Schema, to change the inferred Polars data types. (Category: validation | Docs: https://github.com/dathere/qsv/blob/master/docs/help/schema.md)',
             action: 'Schema',
           },
           {
@@ -562,7 +564,7 @@ export class Qsv implements INodeType {
           {
             name: 'Synthesize (synthesize) [Feature: synthesize]',
             value: 'synthesize',
-            description: 'Generate a synthetic CSV that is statistically faithful to a source CSV. Runs `stats` + `frequency` on the source so synthesized columns reproduce its per-column attributes — frequency-weighted sampling for categorical columns, quartile-bucketed numeric/date generation, null-ratio preservation. With a Data Dictionary from `describegpt --dictionary --infer-content-type`, semantic Content Types pick realistic fake-rs fakers (names, emails, addresses, UUIDs, etc.) for non-enumerable columns. A dictionary `relationships` array preserves inter-column structure within each row — `joint` (functional dependencies like city/state/zip), `ordered` (monotonic chains like created_date ≤ closed_date) and `correlated` (numeric correlation via a Gaussian copula). Fully reproducible with `--seed`. (Category: generation | Docs: https://github.com/dathere/qsv/blob/master/docs/help/synthesize.md)',
+            description: 'Generate a synthetic CSV that is statistically faithful to a source CSV, from its `stats` and `frequency`. A Data Dictionary adds realistic fake values by Content Type, and keeps the relationships between columns it declares (`joint`, `ordered`, `correlated`). Reproducible with `--seed`. Output is not anonymized: it can contain real source values (see `--min-count`). (Category: generation | Docs: https://github.com/dathere/qsv/blob/master/docs/help/synthesize.md)',
             action: 'Synthesize',
           },
           {
@@ -576,6 +578,12 @@ export class Qsv implements INodeType {
             value: 'template',
             description: 'Renders a template using CSV data with the MiniJinja template engine (Example). (Category: utility | Docs: https://github.com/dathere/qsv/blob/master/docs/help/template.md)',
             action: 'Template',
+          },
+          {
+            name: 'Timebucketp (timebucketp)',
+            value: 'timebucketp',
+            description: 'Bucket time-series data into time windows (e.g. 15-minute, overlapping, or weekly from Monday) and aggregate them, optionally per group. Also computes rolling look-back windows (e.g. a trailing 2-hour average at each row) and can fill empty windows. Complements `sqlp`\'s `DATE_TRUNC`, which only buckets by calendar unit. (Category: utility | Docs: https://github.com/dathere/qsv/blob/master/docs/help/timebucketp.md)',
+            action: 'Timebucketp',
           },
           {
             name: 'To (to) [Feature: to]',
@@ -683,6 +691,7 @@ export class Qsv implements INodeType {
       ...SynthesizeDescription,
       ...TableDescription,
       ...TemplateDescription,
+      ...TimebucketpDescription,
       ...ToDescription,
       ...TojsonlDescription,
       ...TransposeDescription,
@@ -903,6 +912,9 @@ export class Qsv implements INodeType {
             break;
           case 'template':
             result = await executeTemplate.call(this, itemIndex);
+            break;
+          case 'timebucketp':
+            result = await executeTimebucketp.call(this, itemIndex);
             break;
           case 'to':
             result = await executeTo.call(this, itemIndex);

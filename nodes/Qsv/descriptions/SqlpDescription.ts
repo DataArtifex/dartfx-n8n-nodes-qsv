@@ -68,7 +68,7 @@ export const SqlpDescription: INodeProperties[] = [
       name: 'cacheSchema',
       type: 'boolean',
       default: false,
-      description: 'Create and cache Polars schema JSON files. If the schema file/s exists, it will load the schema instead of inferring it (ignoring --infer-len) and attempt to use it for each corresponding Polars "table" with the same file stem. If specified and the schema file/s do not exist, it will check if a stats cache is available. If so, it will use it to derive a Polars schema and save it. If there\'s no stats cache, it will infer the schema using --infer-len and save the inferred schemas. Date columns in formats Polars can\'t parse are saved as String, as are day-first dates unless QSV_PREFER_DMY is set. Each schema file will have the same file stem as the corresponding input file, with the extension ".pschema.json" (data.csv\'s Polars schema file will be data.pschema.json) NOTE: You can edit the generated schema files to change the Polars schema and cast columns to the desired data type. Float columns are saved as Float64. For example, to save memory you can narrow a Float64 column to Float32 by changing its "Float64" type to "Float32" in the schema file, at the cost of precision (Float32 holds only about 7 significant digits). You can also cast a Float to a Decimal with a desired precision and scale. (e.g. instead of "Float64", use {"Decimal": [10, 3]}) The valid types are: `Boolean`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Int8`, `Int16`, `Int32`, `Int64`, `Float32`, `Float64`, `String`, `Date`, `Datetime`, `Duration`, `Time`, `Null`, `Categorical`, `Decimal` and `Enum`.',
+      description: 'Create and cache Polars schema JSON files. If the schema file/s exists, it will load the schema instead of inferring it (ignoring --infer-len) and attempt to use it for each corresponding Polars "table" with the same file stem. If specified and the schema file/s do not exist, it will check if a stats cache is available. If so, it will use it to derive a Polars schema and save it. If there\'s no stats cache, it will infer the schema using --infer-len and save the inferred schemas. Date columns in formats Polars can\'t parse are saved as String, as are day-first dates unless QSV_PREFER_DMY is set. Each schema file is named after the full input file name, with ".pschema.json" appended (data.csv\'s Polars schema file will be data.csv.pschema.json) NOTE: You can edit the generated schema files to change the Polars schema and cast columns to the desired data type. Float columns are saved as Float64. For example, to save memory you can narrow a Float64 column to Float32 by changing its "Float64" type to "Float32" in the schema file, at the cost of precision (Float32 holds only about 7 significant digits). You can also cast a Float to a Decimal with a desired precision and scale. (e.g. instead of "Float64", use {"Decimal": [10, 3]}) The valid types are: `Boolean`, `UInt8`, `UInt16`, `UInt32`, `UInt64`, `Int8`, `Int16`, `Int32`, `Int64`, `Float32`, `Float64`, `String`, `Date`, `Datetime`, `Duration`, `Time`, `Null`, `Categorical`, `Decimal` and `Enum`.',
     },
     {
       displayName: 'Compress Level',
@@ -124,14 +124,14 @@ export const SqlpDescription: INodeProperties[] = [
       name: 'format',
       type: 'string',
       default: 'csv',
-      description: 'The output format to use. Valid values are: csv, json, jsonl, parquet, arrow, avro',
+      description: 'The output format to use. Valid values are: csv, json, jsonl, parquet, arrow, avro. Avro has fewer types than Polars, so avro output converts the rest: small and unsigned integers become int or long (a value above 2^63-1 is an error), zoned timestamps become UTC timestamps, nanosecond timestamps become microseconds, and TIME and durations become strings (durations in ISO 8601, e.g. P1DT2H3M4.5S).',
     },
     {
       displayName: 'Ignore Errors',
       name: 'ignoreErrors',
       type: 'boolean',
       default: false,
-      description: 'Ignore errors when parsing CSVs. If set, rows with errors will be skipped. If not set, the query will fail. Only use this when debugging queries, as Polars does batched parsing and will skip the entire batch where the error occurred. To get more detailed error messages, set the environment variable POLARS_BACKTRACE_IN_ERR=1 before running the query.',
+      description: 'Read CSV values that can\'t be parsed as their column\'s type as empty (null) instead of failing. Their rows are kept, so COUNT(*) still counts them. If not set, the query will fail. To get more detailed error messages, set the environment variable POLARS_BACKTRACE_IN_ERR=1 before running the query.',
     },
     {
       displayName: 'Infer Len',
@@ -187,7 +187,7 @@ export const SqlpDescription: INodeProperties[] = [
       name: 'tryParsedates',
       type: 'boolean',
       default: false,
-      description: 'Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates.',
+      description: 'Automatically try to parse dates/datetimes and time. If parsing fails, columns remain as strings. Note that if dates are not well-formatted in your CSV, that you may want to try to set `--ignore-errors` to relax the CSV parsing of dates. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Without this option (and without a .pschema.json that types the column as a date), the column stays a string, and CAST(col AS DATE) of a string reads only year-first dates (2024-05-01, 2024/5/1): it fails on 01/05/2024, and TRY_CAST returns NULL. For month-first (US) dates, leave this off and use STRPTIME(col, \'%m/%d/%Y\') in the query instead.',
     },
     {
       displayName: 'Wnull Value',

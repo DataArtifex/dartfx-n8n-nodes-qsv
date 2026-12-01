@@ -139,6 +139,13 @@ export const ValidateDescription: INodeProperties[] = [
       description: 'Require the email to have a valid Top-Level Domain (TLD) (e.g. .com, .org, .net, etc.). e.g. "john.doe@example" is VALID if this option is NOT set.',
     },
     {
+      displayName: 'Escape',
+      name: 'escape',
+      type: 'string',
+      default: '',
+      description: 'The escape character for reading CSV data, for data that escapes quotes as \\" instead of "". When not set, quotes are escaped by doubling them.',
+    },
+    {
       displayName: 'Fail Fast',
       name: 'failFast',
       type: 'boolean',
@@ -181,6 +188,13 @@ export const ValidateDescription: INodeProperties[] = [
       description: 'When set, the first row will not be interpreted as headers. It will be validated with the rest of the rows. Otherwise, the first row will always appear as the header row in the output. Note that this option is only valid when running in RFC 4180 validation mode as JSON Schema validation requires headers.',
     },
     {
+      displayName: 'No Quoting',
+      name: 'noQuoting',
+      type: 'boolean',
+      default: false,
+      description: 'Read quote characters as ordinary data.',
+    },
+    {
       displayName: 'Offline',
       name: 'offline',
       type: 'boolean',
@@ -193,6 +207,27 @@ export const ValidateDescription: INodeProperties[] = [
       type: 'boolean',
       default: false,
       description: 'Same as --json, but pretty printed.',
+    },
+    {
+      displayName: 'Quote',
+      name: 'quote',
+      type: 'string',
+      default: '"',
+      description: 'The quote character for reading CSV data. When this, --escape or --no-quoting is set to other than its default, an index is not used. Whatever the quoting read, the valid and invalid split files are written quoted with ", escaped by doubling it.',
+    },
+    {
+      displayName: 'Sarif',
+      name: 'sarif',
+      type: 'string',
+      default: '',
+      description: 'Also write the validation errors to <file> as a SARIF 2.1.0 log, the standard format for static analysis results. Code scanning tools (e.g. GitHub code scanning) and other SARIF viewers can read it, so it also works as a general data validation report. Each invalid field is a result, pointing at the line where its row starts. Unlike the other output files, it is written even when all rows are valid (with no results), so a CI run clears earlier findings. Only for JSON Schema validation mode with a file input (not stdin). See https://www.oasis-open.org/standard/sarif-v2-1-0/',
+    },
+    {
+      displayName: 'Sarif Max Results',
+      name: 'sarifMaxResults',
+      type: 'number',
+      default: 25000,
+      description: 'The most results that --sarif writes; past it, the log notes that results were cut. The default is GitHub code scanning\'s limit per run, which rejects a log with more. Other tools may accept more. Set to 0 for no limit.',
     },
     {
       displayName: 'Size Limit',

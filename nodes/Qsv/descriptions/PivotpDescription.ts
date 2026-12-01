@@ -75,7 +75,7 @@ export const PivotpDescription: INodeProperties[] = [
       name: 'colSeparator',
       type: 'string',
       default: '_',
-      description: 'The separator in generated column names in case of multiple --values columns. (pivot mode only; ignored in group-by mode)',
+      description: 'The separator in generated column names in case of multiple --values columns. A generated name that equals an index column\'s takes a _2 (_3, ...) suffix, with a warning. (pivot mode only; ignored in group-by mode)',
     },
     {
       displayName: 'Decimal Comma',
@@ -103,7 +103,7 @@ export const PivotpDescription: INodeProperties[] = [
       name: 'ignoreErrors',
       type: 'boolean',
       default: false,
-      description: 'Skip rows that can\'t be parsed.',
+      description: 'Read values that can\'t be parsed as empty (null) instead of failing. Their rows are kept.',
     },
     {
       displayName: 'Index',
@@ -180,7 +180,7 @@ export const PivotpDescription: INodeProperties[] = [
       name: 'values',
       type: 'string',
       default: '',
-      description: 'The column(s) containing values to aggregate. If an aggregation is specified, these are the values on which the aggregation will be computed. In pivot mode, if None, all remaining columns not specified on --on and --index will be used; at least one of --index and --values must be specified. In group-by mode, if omitted, a single "count" column is produced.',
+      description: 'The column(s) containing values to aggregate. If an aggregation is specified, these are the values on which the aggregation will be computed. In pivot mode, if None, all remaining columns not specified on --on and --index will be used; at least one of --index and --values must be specified. If no columns remain, len (the default then) counts the rows of each cell; any other aggregation needs --values. In group-by mode, if omitted, a single "count" column is produced.',
     },
     ],
   },

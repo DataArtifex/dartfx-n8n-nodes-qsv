@@ -41,11 +41,20 @@ export async function executeProfile(
   if (options.delimiter !== undefined && options.delimiter !== '') {
     args.push('--delimiter', String(options.delimiter));
   }
+  if (options.describegpt !== undefined && options.describegpt !== '') {
+    args.push('--describegpt', String(options.describegpt));
+  }
   if (options.force === true) {
     args.push('--force');
   }
+  if (options.infer === true) {
+    args.push('--infer');
+  }
   if (options.initialContext !== undefined && options.initialContext !== '') {
     args.push('--initial-context', String(options.initialContext));
+  }
+  if (options.locate !== undefined && options.locate !== '') {
+    args.push('--locate', String(options.locate));
   }
   if (options.memcheck === true) {
     args.push('--memcheck');
@@ -70,6 +79,9 @@ export async function executeProfile(
   }
   if (options.strict === true) {
     args.push('--strict');
+  }
+  if (options.tagVocab !== undefined && options.tagVocab !== '') {
+    args.push('--tag-vocab', String(options.tagVocab));
   }
   if (options.validate === true) {
     args.push('--validate');

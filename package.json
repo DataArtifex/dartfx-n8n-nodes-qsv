@@ -1,6 +1,6 @@
 {
   "name": "@dartfx/n8n-nodes-qsv",
-  "version": "0.27.0-staging.0",
+  "version": "0.30.0-staging.0",
   "description": "n8n community node for datHere QSV ultra-fast tabular data wrangling, stats, and transformations (requires 'qsv' CLI on host)",
   "keywords": [
     "n8n-community-node-package",
@@ -72,5 +72,5 @@
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"
   },
-  "qsvVersion": "27.0.1"
+  "qsvVersion": "30.0.0"
 }

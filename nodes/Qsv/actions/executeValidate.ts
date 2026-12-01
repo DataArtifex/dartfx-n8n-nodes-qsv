@@ -58,6 +58,9 @@ export async function executeValidate(
   if (options.emailRequiredTld === true) {
     args.push('--email-required-tld');
   }
+  if (options.escape !== undefined && options.escape !== '') {
+    args.push('--escape', String(options.escape));
+  }
   if (options.failFast === true) {
     args.push('--fail-fast');
   }
@@ -76,11 +79,23 @@ export async function executeValidate(
   if (options.noHeaders === true) {
     args.push('--no-headers');
   }
+  if (options.noQuoting === true) {
+    args.push('--no-quoting');
+  }
   if (options.offline === true) {
     args.push('--offline');
   }
   if (options.prettyJson === true) {
     args.push('--pretty-json');
+  }
+  if (options.quote !== undefined && options.quote !== '') {
+    args.push('--quote', String(options.quote));
+  }
+  if (options.sarif !== undefined && options.sarif !== '') {
+    args.push('--sarif', String(options.sarif));
+  }
+  if (options.sarifMaxResults !== undefined && options.sarifMaxResults !== '') {
+    args.push('--sarif-max-results', String(options.sarifMaxResults));
   }
   if (options.sizeLimit !== undefined && options.sizeLimit !== '') {
     args.push('--size-limit', String(options.sizeLimit));
